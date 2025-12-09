@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Crear Cuenta - GHXST</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:black;
+  font-family:Arial;
+  color:rgb(0,255,0);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+.box{
+  border:1px solid rgb(0,255,0);
+  border-radius:20px;
+  padding:30px;
+  width:300px;
+  text-align:center;
+  background:black;
+  box-shadow:0 0 25px rgba(0,255,0,0.5);
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  background:black;
+  border:1px solid rgb(0,255,0);
+  color:rgb(0,255,0);
+  border-radius:10px;
+}
+
+button,a{
+  display:block;
+  margin-top:12px;
+  background:black;
+  border:1px solid rgb(0,255,0);
+  color:rgb(0,255,0);
+  padding:12px;
+  border-radius:10px;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+button:hover,a:hover{
+  background:rgb(0,255,0);
+  color:black;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="box">
+  <h2>Crear Cuenta</h2>
+  <input id="user" placeholder="Nuevo usuario">
+  <input id="pass" type="password" placeholder="Nueva contraseña">
+  <button onclick="register()">Crear cuenta</button>
+  <a href="login.html">Ya tengo cuenta</a>
+  <p id="msg"></p>
+</div>
+
+<script>
+/* Partículas */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.onresize = resize;
+
+let particles = [];
+for(let i=0;i<120;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    vx: (Math.random()-0.5)*1.5,
+    vy: (Math.random()-0.5)*1.5,
+    s: Math.random()*2+1
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgb(0,255,0)";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.s,0,Math.PI*2);
+    ctx.fill();
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* Registro mejorado */
+function register(){
+  const u = document.getElementById("user").value;
+  const p = document.getElementById("pass").value;
+  const msg = document.getElementById("msg");
+
+  if(!u || !p){
+    msg.innerText = "Completa los campos ❌";
+    return;
+  }
+
+  localStorage.setItem("savedUser", u);
+  localStorage.setItem("savedPass", p);
+
+  msg.innerText = "Cuenta creada ✔ Redirigiendo...";
+
+  setTimeout(()=>{  
+    window.location = "login.html";
+  }, 1200); // 1.2 segundos
+}
+</script>
+
+</body>
+</html>
